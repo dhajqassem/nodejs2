@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Timeline</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+  <h1>Timeline</h1>
+
+  <h3><%= post.createdAt.toDateString() %></h3>
+  <p><%= post.post %></p>
+
+  <form action="/posts/<%= post._id %>?_method=DELETE" method="POST">
+    <button class="delete">Delete</button>
+  </form>
+
+  <a href="/posts/<%= post._id %>/edit" class="edit">Edit Post</a>
+
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Timeline</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+
+  <h1>Timeline</h1>
+
+  <form action="/posts" method="POST">
+    <textarea name="post" placeholder="Write your message (min 25 chars)" required></textarea>
+    <button type="submit">Post a message</button>
+  </form>
+
+  <hr />
+
+  <% posts.forEach(p => { %>
+    <div class="post">
+      <h3><%= p.createdAt.toDateString() %></h3>
+      <p><%= p.post.substring(0, 150) %>...</p>
+      <a href="/posts/<%= p._id %>">See More</a>
+    </div>
+  <% }) %>
+
+</body>
+</html>
